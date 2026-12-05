@@ -7,7 +7,7 @@
 	(title_block
 		(title "Maggy Main Board")
 		(date "2026-10-16")
-		(rev "4.4")
+		(rev "4.4.0")
 		(company "NTNU")
 		(comment 1 "H. A. Engmark")
 		(comment 2 "A. Morselli")
