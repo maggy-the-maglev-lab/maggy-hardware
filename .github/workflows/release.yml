@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release files
+    runs-on: ubuntu-latest
+    container: ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run checks and generate outputs
+        run: kibot -c kibot/maggy.kibot.yaml -d out
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-files
+          path: |
+            out/jlcpcb/
+            out/docs/
+          if-no-files-found: error
