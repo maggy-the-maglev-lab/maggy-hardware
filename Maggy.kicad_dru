@@ -2,4 +2,4 @@
 
 (rule "Allow M3 Mounting Hole Overlap"
   (constraint courtyard_clearance (min -10mm))
-  (condition "A.Value == 'MountingHole_3.2mm_M3' && B.Value == 'MountingHole_3.2mm_M3'"))
+  (condition "A.Library_Link == 'MountingHole:MountingHole_3.2mm_M3' && B.Library_Link == 'MountingHole:MountingHole_3.2mm_M3'"))
