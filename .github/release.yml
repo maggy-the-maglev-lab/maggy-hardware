@@ -1,0 +1,26 @@
+changelog:
+  categories:
+    - title: 🚨 Breaking Changes
+      labels:
+        - changelog:breaking-change
+ 
+    - title: 🦺 Safety
+      labels:
+        - changelog:safety
+ 
+    - title: 🚀 Features
+      labels:
+        - changelog:feature
+ 
+    - title: 🌟 Enhancements
+      labels:
+        - changelog:enhancement
+ 
+    - title: 🐛 Bug fixes
+      labels:
+        - changelog:bugfix
+ 
+    - title: 📚 Documentation
+      labels:
+        - changelog:documentation
+ 
