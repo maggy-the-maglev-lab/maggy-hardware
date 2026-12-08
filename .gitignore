@@ -1,6 +1,13 @@
+# MacOS specific files
 .DS_Store
+
+# Local-only files
+*.kicad_prl
+
+# Production files
 jlcpcb/
 production-files/
 
+# Other
 *backups/
 *.lck
