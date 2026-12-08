@@ -1,4 +1,7 @@
 changelog:
+  exclude:
+    labels:
+      - changelog:skip
   categories:
     - title: 🚨 Breaking Changes
       labels:
@@ -23,4 +26,8 @@ changelog:
     - title: 📚 Documentation
       labels:
         - changelog:documentation
+    
+    - title: 🔧 Other Changes
+      labels:
+        - "*"
  
