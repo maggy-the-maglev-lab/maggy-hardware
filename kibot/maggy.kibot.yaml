@@ -1,0 +1,14 @@
+# KiBot configuration for the Maggy main board.
+# Docs: https://kibot.readthedocs.io/
+
+kibot:
+  version: 1
+
+preflight:
+  erc:
+    dir: checks
+    format: [HTML, RPT]
+  drc:
+    dir: checks
+    format: [HTML, RPT]
+    schematic_parity: true

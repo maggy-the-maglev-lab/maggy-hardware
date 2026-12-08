@@ -11,3 +11,6 @@ production-files/
 # Other
 *backups/
 *.lck
+
+# KiBot output
+out/
