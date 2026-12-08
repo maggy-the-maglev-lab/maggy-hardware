@@ -23,4 +23,8 @@ changelog:
     - title: 📚 Documentation
       labels:
         - changelog:documentation
+    
+    - title: 🔧 Other Changes
+      labels:
+        - "*"
  
