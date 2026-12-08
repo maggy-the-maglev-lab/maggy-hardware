@@ -31533,7 +31533,7 @@
 		(layer "Edge.Cuts")
 		(uuid "c20815ff-d024-46ed-ab42-524c01d142f8")
 	)
-	(gr_text "H. A. Engmark\nA. Morselli\nR. Antonello\nT. Johansson\nrev. 2026-10"
+	(gr_text "H. A. Engmark\nA. Morselli\nR. Antonello\nT. Johansson"
 		(at 204.35 159 0)
 		(layer "F.SilkS")
 		(uuid "0dcb5599-05e0-479d-95f6-ae261d0ce7ef")
