@@ -1,0 +1,109 @@
+# KiBot configuration for the Maggy main board.
+# Docs: https://kibot.readthedocs.io/
+
+kibot:
+  version: 1
+
+global:
+  # Running KiBot locally should leave project files untouched
+  restore_project: true
+
+preflight:
+  set_text_variables:
+    - name: MAGGY_VERSION
+      text: '@MAGGY_VERSION@'
+    - name: MAGGY_DATE
+      text: '@MAGGY_DATE@'
+  erc:
+    dir: checks
+    format: [HTML, RPT]
+  drc:
+    dir: checks
+    format: [HTML, RPT]
+    schematic_parity: true
+  check_zone_fills: true
+  update_xml: true
+
+filters:
+  # Corrections between KiCad's footprints and JLCPCB's part models.
+  - name: jlcpcb_placement
+    type: rot_footprint
+    rotations_and_offsets:
+      - field: Footprint
+        regex: '^C_Elec_'
+        angle: 0
+        apply_offset: false
+      - field: Footprint
+        regex: '^TerminalBlock_Xinya_XY308-2.54-2P'
+        angle: 0
+        offset_x: -1.27
+        offset_y: 0
+      - field: Footprint
+        regex: '^TMAG5170_Origin_Shifted_VSSOP-8'
+        angle: 270
+        offset_x: 0.04
+        offset_y: 0.27
+      - field: Footprint
+        regex: '^USB_C_Receptacle_HRO_TYPE-C-31-M-12'
+        angle: 0
+        offset_x: 0
+        offset_y: -1.46
+
+import:
+  - file: JLCPCB_with_THT
+    definitions:
+      _KIBOT_IMPORT_DIR: jlcpcb
+      _KIBOT_DRILL_AUX_ORIGIN: true
+      _KIBOT_POS_PRE_TRANSFORM: jlcpcb_placement
+
+outputs:
+  - name: bom_jlcpcb
+    comment: BOM for JLCPCB
+    type: bom
+    dir: jlcpcb
+    extends: _JLCPCB_bom
+    disable_run_by_default: _JLCPCB_bom
+    options:
+      output: '%f-@MAGGY_VERSION@-bom-JLCPCB.%x'
+
+  - name: cpl_jlcpcb
+    comment: Pick and place file for JLCPCB
+    type: position
+    dir: jlcpcb
+    extends: _JLCPCB_position
+    disable_run_by_default: _JLCPCB_position
+    options:
+      output: '%f-@MAGGY_VERSION@-cpl-JLCPCB.%x'
+
+  - name: gerbers_jlcpcb
+    comment: Gerber and drill files for JLCPCB
+    type: compress
+    dir: jlcpcb
+    extends: _JLCPCB_compress
+    disable_run_by_default: _JLCPCB_compress
+    options:
+      output: '%f-@MAGGY_VERSION@-gerbers-JLCPCB.%x'
+
+  - name: schematic_pdf
+    comment: Schematic as PDF
+    type: pdf_sch_print
+    dir: docs
+    options:
+      output: '%f-@MAGGY_VERSION@-schematic.%x'
+
+  - name: ibom
+    comment: Interactive BOM
+    type: ibom
+    dir: docs
+    options:
+      output: '%f-@MAGGY_VERSION@-ibom.%x'
+      extra_fields: LCSC
+      include_tracks: true
+      include_nets: true
+      highlight_pin1: all
+
+...
+# Defaults for KiCad Text Variables in case they are not set
+definitions:
+  MAGGY_VERSION: dev
+  MAGGY_DATE: unreleased

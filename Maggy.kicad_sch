@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Maggy Main Board")
-		(date "2026-10-16")
-		(rev "4.4")
+		(date "${MAGGY_DATE}")
+		(rev "${MAGGY_VERSION}")
 		(company "NTNU")
 		(comment 1 "H. A. Engmark")
 		(comment 2 "A. Morselli")

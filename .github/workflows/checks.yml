@@ -1,0 +1,48 @@
+name: Design checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  erc-drc:
+    name: ERC and DRC
+    runs-on: ubuntu-latest
+    container: ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Run ERC and DRC
+        run: kibot -c kibot/maggy.kibot.yaml -d out -i
+
+      - name: Add reports to job summary
+        if: always()
+        run: |
+          for f in out/checks/*.rpt; do
+            [ -f "$f" ] || continue
+            {
+              echo "### $(basename "$f")"
+              echo '```'
+              grep -E '^ ?\*\* (Found|ERC messages)' "$f" || true
+              echo
+              grep -E '^\[' "$f" | sed -E 's/\]:.*/]/' | sort | uniq -c | sort -rn || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: erc-drc-reports
+          path: out/checks/
+          if-no-files-found: warn

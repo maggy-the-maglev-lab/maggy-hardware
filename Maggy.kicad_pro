@@ -824,7 +824,7 @@
     "meta": {
       "version": 1
     },
-    "page_layout_descr_file": "empty.kicad_wks",
+    "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
     "subpart_first_id": 65,
@@ -845,7 +845,10 @@
       "Schematic1"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "MAGGY_DATE": "unreleased",
+    "MAGGY_VERSION": "dev"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0
