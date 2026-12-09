@@ -4,7 +4,16 @@
 kibot:
   version: 1
 
+global:
+  # Running KiBot locally should leave project files untouched
+  restore_project: true
+
 preflight:
+  set_text_variables:
+    - name: MAGGY_VERSION
+      text: '@MAGGY_VERSION@'
+    - name: MAGGY_DATE
+      text: '@MAGGY_DATE@'
   erc:
     dir: checks
     format: [HTML, RPT]
@@ -55,7 +64,7 @@ outputs:
     extends: _JLCPCB_bom
     disable_run_by_default: _JLCPCB_bom
     options:
-      output: '%f-bom-JLCPCB.%x'
+      output: '%f-@MAGGY_VERSION@-bom-JLCPCB.%x'
 
   - name: cpl_jlcpcb
     comment: Pick and place file for JLCPCB
@@ -64,7 +73,7 @@ outputs:
     extends: _JLCPCB_position
     disable_run_by_default: _JLCPCB_position
     options:
-      output: '%f-cpl-JLCPCB.%x'
+      output: '%f-@MAGGY_VERSION@-cpl-JLCPCB.%x'
 
   - name: gerbers_jlcpcb
     comment: Gerber and drill files for JLCPCB
@@ -73,19 +82,28 @@ outputs:
     extends: _JLCPCB_compress
     disable_run_by_default: _JLCPCB_compress
     options:
-      output: '%f-gerbers-JLCPCB.%x'
+      output: '%f-@MAGGY_VERSION@-gerbers-JLCPCB.%x'
 
   - name: schematic_pdf
     comment: Schematic as PDF
     type: pdf_sch_print
     dir: docs
+    options:
+      output: '%f-@MAGGY_VERSION@-schematic.%x'
 
   - name: ibom
     comment: Interactive BOM
     type: ibom
     dir: docs
     options:
+      output: '%f-@MAGGY_VERSION@-ibom.%x'
       extra_fields: LCSC
       include_tracks: true
       include_nets: true
       highlight_pin1: all
+
+...
+# Defaults for KiCad Text Variables in case they are not set
+definitions:
+  MAGGY_VERSION: dev
+  MAGGY_DATE: unreleased

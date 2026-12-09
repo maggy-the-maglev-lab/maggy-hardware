@@ -2,6 +2,8 @@ name: Release
 
 on:
   pull_request:
+  push:
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -12,11 +14,32 @@ jobs:
     name: Build release files
     runs-on: ubuntu-latest
     container: ghcr.io/inti-cmnb/kicad10_auto_full:1.9.1
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.ref }}
+
+      - name: Determine version and date
+        id: version
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="$GITHUB_REF_NAME"
+          else
+            version="dev+$(git rev-parse --short=7 HEAD)"
+          fi
+          date="$(git log -1 --format=%cs)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          echo "Building $version ($date)"
 
       - name: Run checks and generate outputs
-        run: kibot -c kibot/maggy.kibot.yaml -d out
+        run: >
+          kibot -c kibot/maggy.kibot.yaml -d out
+          -E "MAGGY_VERSION=${{ steps.version.outputs.version }}"
+          -E "MAGGY_DATE=${{ steps.version.outputs.date }}"
 
       - name: Upload release files
         uses: actions/upload-artifact@v7
@@ -26,3 +49,27 @@ jobs:
             out/jlcpcb/
             out/docs/
           if-no-files-found: error
+
+  release:
+    name: Create draft release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: files
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=""
+          case "$TAG" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag --generate-notes $prerelease \
+            files/jlcpcb/* files/docs/*
