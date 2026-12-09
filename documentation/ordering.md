@@ -1,6 +1,6 @@
 # Ordering
 
-Upload the Gerbers, BOM and CPL from the [release](https://github.com/Maggy-the-maglev-lab/maggy-hardware/releases) to JLCPCB. Size and layer count should be detected from the Gerbers. Ensure that the following options are selected:
+Upload the Gerbers (`Maggy-<version>-gerbers-JLCPCB.zip`), BOM (`Maggy-<version>-bom-JLCPCB.csv`) and CPL (`Maggy-<version>-cpl-JLCPCB.csv`) from the [release](https://github.com/Maggy-the-maglev-lab/maggy-hardware/releases) to JLCPCB. Size and layer count should be detected from the Gerbers. Ensure that the following options are selected:
 
 | Option             | Value                        |
 | ------------------ | ---------------------------- |
@@ -11,7 +11,7 @@ Upload the Gerbers, BOM and CPL from the [release](https://github.com/Maggy-the-
 | PCB assembly       | Standard, top side only      |
 
 > [!IMPORTANT]
-> Always double check component placement and rotation before submitting an order for PCB assembly. Terminal blocks, the USB-C port and the hall-effect sensors have been known to require manual rotation in JLCPCB's editor as the final step before placing an order.
+> Always double check component placement and rotation in JLCPCB's preview before submitting an order for PCB assembly. While KiBot attempts to correct for known discrepancies, some parts may still require correction. 
 
 All parts are on the top side. The screw terminals (J1–J4) and Teensy sockets (J5/J6) are through-hole, so include THT assembly for them.
 
