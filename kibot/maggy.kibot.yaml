@@ -48,6 +48,33 @@ import:
       _KIBOT_POS_PRE_TRANSFORM: jlcpcb_placement
 
 outputs:
+  - name: bom_jlcpcb
+    comment: BOM for JLCPCB
+    type: bom
+    dir: jlcpcb
+    extends: _JLCPCB_bom
+    disable_run_by_default: _JLCPCB_bom
+    options:
+      output: '%f-bom-JLCPCB.%x'
+
+  - name: cpl_jlcpcb
+    comment: Pick and place file for JLCPCB
+    type: position
+    dir: jlcpcb
+    extends: _JLCPCB_position
+    disable_run_by_default: _JLCPCB_position
+    options:
+      output: '%f-cpl-JLCPCB.%x'
+
+  - name: gerbers_jlcpcb
+    comment: Gerber and drill files for JLCPCB
+    type: compress
+    dir: jlcpcb
+    extends: _JLCPCB_compress
+    disable_run_by_default: _JLCPCB_compress
+    options:
+      output: '%f-gerbers-JLCPCB.%x'
+
   - name: schematic_pdf
     comment: Schematic as PDF
     type: pdf_sch_print
