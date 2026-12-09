@@ -845,7 +845,10 @@
       "Schematic1"
     ]
   ],
-  "text_variables": {},
+  "text_variables": {
+    "MAGGY_DATE": "unreleased",
+    "MAGGY_VERSION": "dev"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0

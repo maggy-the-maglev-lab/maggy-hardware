@@ -9,8 +9,8 @@
 	(paper "A4")
 	(title_block
 		(title "Maggy Main Board")
-		(date "2026-10-16")
-		(rev "4.4")
+		(date "${MAGGY_DATE}")
+		(rev "${MAGGY_VERSION}")
 		(company "NTNU")
 		(comment 1 "H. A. Engmark")
 		(comment 2 "A. Morselli")
@@ -31544,8 +31544,8 @@
 			)
 		)
 	)
-	(gr_text "H. A. Engmark\nA. Morselli\nR. Antonello\nT. Johansson\nrev. 2026-10"
-		(at 194.85 152.3 0)
+	(gr_text "H. A. Engmark\nA. Morselli\nR. Antonello\nT. Johansson"
+		(at 204.35 159 0)
 		(layer "F.SilkS")
 		(uuid "0dcb5599-05e0-479d-95f6-ae261d0ce7ef")
 		(effects
@@ -32047,7 +32047,7 @@
 			)
 		)
 	)
-	(gr_text "Maglev 4.4"
+	(gr_text "Maggy ${MAGGY_VERSION}"
 		(at 171.2 147.95 0)
 		(layer "F.SilkS" knockout)
 		(uuid "c4619113-c131-4b40-9194-646b37aad1c4")
