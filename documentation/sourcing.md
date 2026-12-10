@@ -66,7 +66,7 @@ Screws, spacers and nuts are all standard M3 and should be available everywhere.
 
 ## Protective plates
 
-The board can be protected by laser cut plates of 3 mm acrylic, held by spacers in the four corner holes. Cutting files for earlier boards are attached to the releases of v2.6, v4.0 and v4.1.
+The board can be protected by laser cut plates of 3 mm acrylic, held by spacers in the four corner holes. Use the cutting file in [protective-plates/protective_plate.svg](../protective-plates/protective_plate.svg). It was made for v4.1, which has the same outline and corner holes as v4.4. Cutting files for earlier boards are attached to the releases of v2.6, v4.0 and v4.1.
 
 ## Other
 
