@@ -17,7 +17,4 @@ All parts are on the top side. The screw terminals (J1–J4) and Teensy sockets 
 
 ## Sourced separately
 
-- Teensy 4.1 with pre-soldered male pin headers to plug it into the sockets
-- Solenoids
-- Permanent magnets
-- USB-C PD power supply with **12 V** support
+The Teensy 4.1, solenoids, magnets, power supply and mechanical parts are not assembled by JLCPCB. See [sourcing.md](./sourcing.md) for specifications and suppliers.
