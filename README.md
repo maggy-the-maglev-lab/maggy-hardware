@@ -6,7 +6,7 @@
 
 This repository contains the KiCad design files for the Maggy PCB. For an introduction to the project as a whole, the lab material and the other repositories, see the [Maggy organisation page](https://github.com/Maggy-the-maglev-lab).
 
-For a detailed description on Maggy's parts, see the [hardware description](./documentation/hardware-description.md). 
+For a detailed description on Maggy's parts, see the [hardware description](./documentation/hardware.md). 
 
 ## Ordering Boards
 
