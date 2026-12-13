@@ -6,6 +6,8 @@
 
 This repository contains the KiCad design files for the Maggy PCB. For an introduction to the project as a whole, the lab material and the other repositories, see the [Maggy organisation page](https://github.com/Maggy-the-maglev-lab).
 
+For a detailed description on Maggy's parts, see the [hardware description](./documentation/hardware-description.md). 
+
 ## Ordering Boards
 
 Revisions from v4.4 onward include the Gerbers, drill files, BOM and CPL on the release page, ready to upload to JLCPCB. You will find instructions for ordering the circuit boards in [documentation/ordering.md](./documentation/ordering.md).
