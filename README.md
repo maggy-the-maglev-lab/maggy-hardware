@@ -66,7 +66,7 @@ Where possible, record design decisions next to the design. In decreasing priori
 | V4.1        | R. Antonello                                                   | Rerouting PCB tracks and updating components                  | Spring 2025            |          ✅          | Meets IPC standards         |
 | V4.2        | K. Blom                                                        | Creating a MISO version of the board                          | Spring 2025            |          ✅          | MISO board                  |
 | V4.3        | A. Morselli                                                    | Improving EM compatibility via some rerouting                 | Fall 2025              |          ✅          | Improved EM compatibility   |
-| V4.4        | T. Johansson                                                   | KiCad migration, SPI sensors                 | Fall 2026              |          🚧          | In testing (`v4.4.0-rc.2`)  |
+| V4.4.0        | T. Johansson                                                   | KiCad migration, SPI sensors                 | Fall 2026              |          ✅          | Faster sensors, more robust control |
 
 Theses and project reports from previous contributors are listed in [Take-home-Maglev-lab](https://github.com/Hansolini/Take-home-Maglev-lab).
 
